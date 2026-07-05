@@ -181,6 +181,11 @@ DocProject/Help/html
 # Click-Once directory
 publish/
 
+# Local publish output folders
+publish_out/
+publish_folder/
+vpn-panel/server/.env
+
 # Publish Web Output
 *.[Pp]ublish.xml
 *.azurePubxml
