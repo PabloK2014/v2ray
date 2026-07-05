@@ -1,0 +1,13 @@
+<Window
+    x:Class="v2rayN.Desktop.Views.LogsWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:view="using:v2rayN.Desktop.Views"
+    Title="Логи"
+    Width="700"
+    Height="500"
+    MinWidth="400"
+    MinHeight="300"
+    WindowStartupLocation="CenterOwner">
+    <view:MsgView />
+</Window>

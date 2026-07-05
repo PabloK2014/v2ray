@@ -1,0 +1,381 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="v2rayN.Desktop.Views.SimpleWindow"
+        Title="VPN"
+        Width="400" Height="640"
+        MinWidth="360" MinHeight="520"
+        CanResize="True"
+        WindowStartupLocation="CenterScreen"
+        Background="#080810"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        SystemDecorations="Full"
+        x:CompileBindings="False">
+
+  <Window.Styles>
+
+    <!-- Pill button (settings etc.) -->
+    <Style Selector="Button.pill">
+      <Setter Property="Background" Value="#151525"/>
+      <Setter Property="Foreground" Value="#A0A0B8"/>
+      <Setter Property="CornerRadius" Value="20"/>
+      <Setter Property="Padding" Value="14,6"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush" Value="#252538"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.pill:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#202035"/>
+      <Setter Property="BorderBrush" Value="#353550"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+    </Style>
+
+    <!-- Icon button (minimize, close, log, edit) -->
+    <Style Selector="Button.icon-btn">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#606078"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="6"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.icon-btn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#151525"/>
+      <Setter Property="TextElement.Foreground" Value="#8B5CF6"/>
+    </Style>
+
+    <!-- ListBoxItem reset -->
+    <Style Selector="ListBoxItem">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="0,3"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+
+    <!-- SERVER CARD: default state -->
+    <Style Selector="Border#ServerCard">
+      <Setter Property="Background" Value="#0E0E1C"/>
+      <Setter Property="BorderBrush" Value="#1C1C2C"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- SERVER CARD: hover -->
+    <Style Selector="ListBoxItem:pointerover Border#ServerCard">
+      <Setter Property="Background" Value="#13132A"/>
+      <Setter Property="BorderBrush" Value="#4B4B9A"/>
+    </Style>
+
+    <!-- SERVER CARD: selected — bright teal border + left accent bar via background -->
+    <Style Selector="ListBoxItem:selected Border#ServerCard">
+      <Setter Property="Background" Value="#0D1F2F"/>
+      <Setter Property="BorderBrush" Value="#00F5D4"/>
+    </Style>
+
+    <!-- Left accent bar: default (invisible) -->
+    <Style Selector="Border.accent-bar">
+      <Setter Property="Background" Value="#1E1E2E"/>
+    </Style>
+    <!-- Left accent bar: selected → bright teal -->
+    <Style Selector="ListBoxItem:selected Border.accent-bar">
+      <Setter Property="Background" Value="#00F5D4"/>
+    </Style>
+
+    <!-- Right dot indicator: default grey -->
+    <Style Selector="Ellipse.dot-indicator">
+      <Setter Property="Fill" Value="#1E1E2E"/>
+    </Style>
+    <!-- Right dot indicator: selected → bright teal -->
+    <Style Selector="ListBoxItem:selected Ellipse.dot-indicator">
+      <Setter Property="Fill" Value="#00F5D4"/>
+    </Style>
+
+    <!-- Server name TextBlock: selected → white -->
+    <Style Selector="ListBoxItem:selected TextBlock.server-name">
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+    </Style>
+
+    <!-- Server address TextBlock: selected → teal tint -->
+    <Style Selector="ListBoxItem:selected TextBlock.server-addr">
+      <Setter Property="Foreground" Value="#40B8A0"/>
+    </Style>
+
+  </Window.Styles>
+
+  <!-- Root: header / content / log panel / bottom bar -->
+  <Grid RowDefinitions="Auto,*,Auto,Auto">
+
+    <!-- ══════════════════════════════════
+         ROW 0 — Header
+    ══════════════════════════════════ -->
+    <StackPanel Grid.Row="0" Margin="0,0,0,4">
+
+      <!-- Window title + controls drag region -->
+      <Grid ColumnDefinitions="*,Auto" Margin="20,12,14,4"
+            PointerPressed="TitleBar_PointerPressed" Background="Transparent">
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Ellipse Width="8" Height="8" Fill="#8B5CF6"/>
+          <TextBlock Text="ANTIGRAVITY VPN" FontSize="11" FontWeight="Bold"
+                     Foreground="#8B5CF6" LetterSpacing="2.5"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2">
+          <Button Classes="icon-btn" Click="OnMinimize" ToolTip.Tip="Свернуть">
+            <TextBlock Text="—" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+          </Button>
+          <Button Classes="icon-btn" Click="OnClose" ToolTip.Tip="Закрыть">
+            <TextBlock Text="✕" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+          </Button>
+        </StackPanel>
+      </Grid>
+
+      <!-- User greeting + sync status -->
+      <Grid ColumnDefinitions="*,Auto" Margin="20,2,20,0">
+        <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+          <TextBlock Text="👤" FontSize="11" Foreground="#8B5CF6" VerticalAlignment="Center"/>
+          <TextBlock x:Name="UserGreetingLabel"
+                     Text="привет, гость"
+                     FontSize="12.5" FontWeight="SemiBold"
+                     Foreground="#E2E2F0" VerticalAlignment="Center"/>
+          <Button Classes="icon-btn" Padding="2" Margin="4,0,0,0"
+                  Click="OnChangeUser" ToolTip.Tip="Сменить пользователя">
+            <TextBlock Text="✎" FontSize="11" Foreground="#555570"/>
+          </Button>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+          <Ellipse x:Name="SyncDot" Width="6" Height="6" Fill="#FFA502" VerticalAlignment="Center"/>
+          <TextBlock x:Name="SyncStatusLabel" Text="проверка..."
+                     FontSize="11" Foreground="#7A7A90" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+
+    <!-- ══════════════════════════════════
+         ROW 1 — Main content
+    ══════════════════════════════════ -->
+    <Grid Grid.Row="1" RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="22,8,22,8">
+
+      <!-- Power button ring -->
+      <Grid Grid.Row="0" HorizontalAlignment="Center" Width="176" Height="176" Margin="0,0,0,10">
+        <Ellipse x:Name="GlowRing"
+                 Width="172" Height="172"
+                 StrokeThickness="2.5" Stroke="#8B5CF6"
+                 Fill="Transparent" Opacity="0.15"/>
+        <Ellipse Width="162" Height="162"
+                 StrokeThickness="1" Stroke="#202030" Fill="Transparent"/>
+        <Button x:Name="ToggleBtn"
+                Width="126" Height="126"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                CornerRadius="63" BorderThickness="0" Cursor="Hand"
+                Click="OnToggleVpn">
+          <Button.Background>
+            <RadialGradientBrush>
+              <GradientStop Color="#140E28" Offset="0"/>
+              <GradientStop Color="#07070B" Offset="1"/>
+            </RadialGradientBrush>
+          </Button.Background>
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="5">
+            <Canvas Width="30" Height="30" HorizontalAlignment="Center">
+              <Path x:Name="PowerIcon"
+                    Data="M15 3 A12 12 0 1 1 5 8 M15 3 L15 13"
+                    Stroke="#8B5CF6" StrokeThickness="3"
+                    StrokeLineCap="Round" Fill="Transparent"/>
+            </Canvas>
+            <TextBlock x:Name="ToggleLabel"
+                       Text="ВКЛ TUN"
+                       FontSize="10" FontWeight="Bold"
+                       Foreground="#8B5CF6"
+                       HorizontalAlignment="Center"
+                       LetterSpacing="1.5"/>
+          </StackPanel>
+        </Button>
+      </Grid>
+
+      <!-- Status text -->
+      <TextBlock Grid.Row="1" x:Name="StatusLabel"
+                 Text="Системный прокси активен"
+                 FontSize="17" FontWeight="SemiBold"
+                 Foreground="#00F5D4"
+                 HorizontalAlignment="Center"
+                 Margin="0,0,0,2"/>
+
+      <!-- Active server name -->
+      <TextBlock Grid.Row="2" x:Name="ServerLabel"
+                 Text="—"
+                 FontSize="12.5" Foreground="#8A8A9F"
+                 HorizontalAlignment="Center"
+                 Margin="0,0,0,6"/>
+
+      <!-- Speed row (always visible) -->
+      <StackPanel Grid.Row="3"
+                  x:Name="SpeedPanel"
+                  Orientation="Horizontal"
+                  HorizontalAlignment="Center"
+                  Spacing="18" Margin="0,0,0,10">
+        <StackPanel Orientation="Horizontal" Spacing="5">
+          <TextBlock Text="↑" Foreground="#8B5CF6" FontSize="11.5" FontWeight="Bold"/>
+          <TextBlock x:Name="UpSpeed" Text="—" Foreground="#80809A" FontSize="11.5"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="5">
+          <TextBlock Text="↓" Foreground="#00F5D4" FontSize="11.5" FontWeight="Bold"/>
+          <TextBlock x:Name="DownSpeed" Text="—" Foreground="#80809A" FontSize="11.5"/>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- Server list -->
+      <Grid Grid.Row="4" RowDefinitions="Auto,*">
+
+        <TextBlock Grid.Row="0"
+                   Text="ВЫБЕРИТЕ СЕРВЕР"
+                   FontSize="9.5" FontWeight="Bold"
+                   Foreground="#454560" LetterSpacing="2"
+                   Margin="4,0,4,6"/>
+
+        <Border Grid.Row="1"
+                Background="#0A0A14"
+                CornerRadius="14" Padding="4"
+                BorderBrush="#181828" BorderThickness="1">
+          <ScrollViewer VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled">
+            <ListBox x:Name="ServerList"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     SelectionChanged="OnServerSelected">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Border x:Name="ServerCard"
+                          CornerRadius="11"
+                          Padding="14,10"
+                          Margin="3,0"
+                          HorizontalAlignment="Stretch">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+
+                      <!-- Left accent bar (teal when selected, grey otherwise) -->
+                      <Border Classes="accent-bar"
+                              Grid.Column="0"
+                              Width="4" Height="26"
+                              Margin="0,0,12,0"
+                              CornerRadius="2"
+                              VerticalAlignment="Center"/>
+
+                      <!-- Server name + address -->
+                      <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                        <TextBlock Classes="server-name"
+                                   Text="{Binding Remarks}"
+                                   FontSize="13" FontWeight="SemiBold"
+                                   Foreground="#C8C8DF"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Classes="server-addr"
+                                   Text="{Binding Address}"
+                                   FontSize="10.5"
+                                   Foreground="#464660"
+                                   TextTrimming="CharacterEllipsis"/>
+                      </StackPanel>
+
+                      <!-- Right dot indicator -->
+                      <Ellipse Classes="dot-indicator"
+                               Grid.Column="2"
+                               Width="8" Height="8"
+                               Margin="10,0,2,0"
+                               VerticalAlignment="Center"/>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- ══════════════════════════════════
+         ROW 2 — Log panel (hidden by default)
+    ══════════════════════════════════ -->
+    <Border Grid.Row="2"
+            x:Name="LogPanel"
+            IsVisible="False"
+            Background="#08081A"
+            BorderBrush="#181828"
+            BorderThickness="0,1,0,0"
+            Padding="14,10">
+      <Grid RowDefinitions="Auto,*">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,6">
+          <TextBlock Text="ЛОГИ"
+                     FontSize="9.5" FontWeight="Bold"
+                     Foreground="#454560" LetterSpacing="2"
+                     VerticalAlignment="Center"/>
+          <Button Grid.Column="1" Classes="icon-btn" Padding="4"
+                  Click="OnCloseLog" ToolTip.Tip="Закрыть">
+            <TextBlock Text="✕" FontSize="11" Foreground="#555570"/>
+          </Button>
+        </Grid>
+        <Border Grid.Row="1"
+                Background="#06060F" CornerRadius="10"
+                Padding="10,8" MaxHeight="180"
+                BorderBrush="#181828" BorderThickness="1">
+          <ScrollViewer x:Name="LogScroller"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled">
+            <TextBlock x:Name="LogTextBlock"
+                       Text=""
+                       FontFamily="Consolas, Courier New, monospace"
+                       FontSize="10.5" Foreground="#6070A0"
+                       TextWrapping="Wrap"/>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- ══════════════════════════════════
+         ROW 3 — Bottom bar
+    ══════════════════════════════════ -->
+    <Border Grid.Row="3"
+            Background="#05050A"
+            BorderBrush="#131320"
+            BorderThickness="0,1,0,0"
+            Padding="20,11">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+
+        <!-- Proxy status dot + label -->
+        <StackPanel Grid.Column="0"
+                    Orientation="Horizontal" Spacing="6"
+                    VerticalAlignment="Center">
+          <Ellipse x:Name="ProxyDot"
+                   Width="7" Height="7"
+                   Fill="#00F5D4"
+                   VerticalAlignment="Center"/>
+          <TextBlock x:Name="ProxyLabel"
+                     Text="Системный прокси включён"
+                     FontSize="11" Foreground="#00F5D4"
+                     VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Spacer -->
+        <Grid Grid.Column="1"/>
+
+        <!-- Log button -->
+        <Button Grid.Column="2" Classes="icon-btn"
+                Margin="0,0,8,0"
+                ToolTip.Tip="Просмотр логов"
+                Click="OnOpenLog">
+          <StackPanel Orientation="Horizontal" Spacing="4">
+            <TextBlock Text="📋" FontSize="13" VerticalAlignment="Center"/>
+            <TextBlock Text="Логи" FontSize="11"
+                       Foreground="#606078" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+
+        <!-- Settings button -->
+        <Button Grid.Column="3" Classes="pill"
+                Content="Настройки"
+                Click="OnOpenSettings"/>
+      </Grid>
+    </Border>
+
+  </Grid>
+</Window>

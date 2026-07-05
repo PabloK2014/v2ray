@@ -1,0 +1,121 @@
+<Window
+    x:Class="v2rayN.Desktop.Views.MainWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dialogHost="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:view="using:v2rayN.Desktop.Views"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="VPN Client"
+    Width="400"
+    Height="600"
+    MinWidth="350"
+    MinHeight="500"
+    x:DataType="vms:MainWindowViewModel"
+    Icon="/Assets/NotifyIcon1.ico"
+    ShowInTaskbar="True"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    
+    <dialogHost:DialogHost
+        Background="#F5F5F7"
+        CloseOnClickAway="True"
+        DisableOpeningAnimation="True">
+        
+        <!-- Главный контейнер с отступами -->
+        <Grid RowDefinitions="Auto, *, Auto" Margin="20">
+            
+            <!-- 1. Верхняя панель -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,16" Spacing="10">
+                <DockPanel>
+                    <TextBlock Text="VPN Подключение" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <ContentControl x:Name="conTheme" DockPanel.Dock="Right" HorizontalAlignment="Right"/>
+                </DockPanel>
+                <!-- Поле ввода имени пользователя -->
+                <Grid ColumnDefinitions="*, 8, Auto">
+                    <TextBox
+                        x:Name="txtUsername"
+                        Grid.Column="0"
+                        Watermark="Имя пользователя"
+                        FontSize="13"
+                        Height="36"
+                        VerticalContentAlignment="Center"/>
+                    <Button
+                        x:Name="btnLoadServers"
+                        Grid.Column="2"
+                        Content="Загрузить"
+                        FontSize="13"
+                        Height="36"
+                        Padding="12,0"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        CornerRadius="6"
+                        Background="#007AFF"
+                        Foreground="White"/>
+                </Grid>
+                <TextBlock
+                    x:Name="txtUsernameStatus"
+                    FontSize="12"
+                    IsVisible="False"
+                    TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <!-- 2. Центр: Список серверов (Название и Протокол) -->
+            <!-- Вместо кучи вкладок мы выводим только компонент со списком профилей -->
+            <Grid Grid.Row="1" Margin="0,0,0,20">
+                <!-- tabProfiles2 — это оригинальный компонент v2rayN, который отображает список серверов -->
+                <ContentControl x:Name="tabProfiles2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+            </Grid>
+
+            <!-- 3. Низ: кнопки управления -->
+            <StackPanel Grid.Row="2" Spacing="10" HorizontalAlignment="Stretch">
+                <Button 
+                    x:Name="btnToggleConnect"
+                    Content="ПОДКЛЮЧИТЬСЯ" 
+                    FontSize="16" 
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Background="#007AFF"
+                    Height="50" 
+                    HorizontalAlignment="Stretch" 
+                    HorizontalContentAlignment="Center" 
+                    VerticalContentAlignment="Center"
+                    CornerRadius="8"/>
+
+                <!-- Кнопки тест и логи -->
+                <Grid ColumnDefinitions="*, 10, *">
+                    <Button
+                        x:Name="btnTestPingSpeed"
+                        Grid.Column="0"
+                        Content="Тест пинга и скорости"
+                        FontSize="13"
+                        Height="40"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        CornerRadius="8"
+                        Background="#34C759"
+                        Foreground="White"/>
+                    <Button
+                        x:Name="btnShowLogs"
+                        Grid.Column="2"
+                        Content="Логи"
+                        FontSize="13"
+                        Height="40"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        CornerRadius="8"
+                        Background="#8E8E93"
+                        Foreground="White"/>
+                </Grid>
+
+                <!-- Маленький статус-бар в самом низу для отслеживания состояния -->
+                <view:StatusBarView Height="25"/>
+            </StackPanel>
+            
+        </Grid>
+    </dialogHost:DialogHost>
+</Window>

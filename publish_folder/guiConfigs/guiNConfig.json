@@ -1,0 +1,288 @@
+{
+  "IndexId": "5016081899010803778",
+  "SubIndexId": null,
+  "CoreBasicItem": {
+    "LogEnabled": false,
+    "Loglevel": "warning",
+    "DefFingerprint": null,
+    "DefUserAgent": null,
+    "SendThrough": "",
+    "BindInterface": "",
+    "EnableFragment": false,
+    "EnableFinalFragment": false,
+    "EnableCacheFile4Sbox": true
+  },
+  "TunModeItem": {
+    "EnableTun": false,
+    "AutoRoute": true,
+    "StrictRoute": true,
+    "Stack": "gvisor",
+    "Mtu": 1500,
+    "EnableIPv6Address": false,
+    "IcmpRouting": "rule",
+    "EnableLegacyProtect": false,
+    "RouteExcludeAddress": null
+  },
+  "KcpItem": {
+    "Mtu": 1350,
+    "Tti": 50,
+    "UplinkCapacity": 12,
+    "DownlinkCapacity": 100,
+    "CwndMultiplier": 1,
+    "MaxSendingWindow": 2097152
+  },
+  "GrpcItem": {
+    "IdleTimeout": 60,
+    "HealthCheckTimeout": 20,
+    "PermitWithoutStream": false,
+    "InitialWindowsSize": 0
+  },
+  "RoutingBasicItem": {
+    "DomainStrategy": "AsIs",
+    "DomainStrategy4Singbox": null,
+    "RoutingIndexId": null
+  },
+  "GuiItem": {
+    "AutoRun": true,
+    "EnableStatistics": true,
+    "DisplayRealTimeSpeed": true,
+    "KeepOlderDedupl": false,
+    "AutoUpdateInterval": 0,
+    "TrayMenuServersLimit": 20,
+    "EnableHWA": false,
+    "EnableLog": true
+  },
+  "MsgUIItem": {
+    "MainMsgFilter": "",
+    "AutoRefresh": true
+  },
+  "UiItem": {
+    "EnableAutoAdjustMainLvColWidth": false,
+    "MainGirdHeight1": 339,
+    "MainGirdHeight2": 339,
+    "MainGirdOrientation": 1,
+    "ColorPrimaryName": null,
+    "CurrentTheme": "Dusk",
+    "CurrentLanguage": "ru",
+    "CurrentFontFamily": null,
+    "CurrentFontSize": 0,
+    "EnableDragDropSort": false,
+    "DoubleClick2Activate": true,
+    "AutoHideStartup": true,
+    "Hide2TrayWhenClose": false,
+    "MacOSShowInDock": false,
+    "MainColumnItem": [
+      {
+        "Name": "Remarks",
+        "Width": 237,
+        "Index": 1
+      },
+      {
+        "Name": "ConfigType",
+        "Width": 80,
+        "Index": 0
+      },
+      {
+        "Name": "DelayVal",
+        "Width": 108,
+        "Index": 2
+      },
+      {
+        "Name": "SpeedVal",
+        "Width": 100,
+        "Index": 3
+      },
+      {
+        "Name": "TodayUp",
+        "Width": 100,
+        "Index": 4
+      }
+    ],
+    "WindowSizeItem": [
+      {
+        "TypeName": "RoutingSettingWindow",
+        "Width": 900,
+        "Height": 600
+      },
+      {
+        "TypeName": "OptionSettingWindow",
+        "Width": 1000,
+        "Height": 600
+      },
+      {
+        "TypeName": "MainWindow",
+        "Width": 1920,
+        "Height": 1009
+      },
+      {
+        "TypeName": "RoutingRuleSettingWindow",
+        "Width": 900,
+        "Height": 600
+      }
+    ]
+  },
+  "ConstItem": {
+    "SubConvertUrl": null,
+    "GeoSourceUrl": "https://github.com/runetfreedom/russia-v2ray-rules-dat/releases/latest/download/{0}.dat",
+    "SrsSourceUrl": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-{0}/{1}.srs",
+    "RouteRulesTemplateSourceUrl": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-custom-routing-list/main/v2rayN/template.json"
+  },
+  "SpeedTestItem": {
+    "SpeedTestTimeout": 10,
+    "SpeedTestUrl": "https://cachefly.cachefly.net/50mb.test",
+    "SpeedPingTestUrl": "https://www.google.com/generate_204",
+    "MixedConcurrencyCount": 5,
+    "IPAPIUrl": null,
+    "UdpTestTarget": "ntp:pool.ntp.org",
+    "SpeedTestPageSize": null,
+    "SpeedTestDelayInterval": null
+  },
+  "Mux4RayItem": {
+    "Concurrency": 8,
+    "XudpConcurrency": 16,
+    "XudpProxyUDP443": "reject"
+  },
+  "Mux4SboxItem": {
+    "Protocol": "h2mux",
+    "MaxConnections": 8,
+    "Padding": null
+  },
+  "HysteriaItem": {
+    "UpMbps": 100,
+    "DownMbps": 100,
+    "HopInterval": 30
+  },
+  "ClashUIItem": {
+    "RuleMode": 0,
+    "EnableIPv6": false,
+    "EnableMixinContent": false,
+    "ProxiesSorting": 0,
+    "ProxiesAutoRefresh": false,
+    "ProxiesAutoDelayTestInterval": 10,
+    "ConnectionsAutoRefresh": false,
+    "ConnectionsRefreshInterval": 2,
+    "ConnectionsColumnItem": []
+  },
+  "SystemProxyItem": {
+    "SysProxyType": 1,
+    "SystemProxyExceptions": "localhost;127.*;10.*;172.16.*;172.17.*;172.18.*;172.19.*;172.20.*;172.21.*;172.22.*;172.23.*;172.24.*;172.25.*;172.26.*;172.27.*;172.28.*;172.29.*;172.30.*;172.31.*;192.168.*",
+    "NotProxyLocalAddress": true,
+    "SystemProxyAdvancedProtocol": null,
+    "CustomSystemProxyPacPath": null,
+    "CustomSystemProxyScriptPath": null
+  },
+  "WebDavItem": {
+    "Url": null,
+    "UserName": null,
+    "Password": null,
+    "DirName": null
+  },
+  "CheckUpdateItem": {
+    "CheckPreReleaseUpdate": false,
+    "SelectedCoreTypes": [
+      "v2rayN",
+      "Xray",
+      "mihomo",
+      "sing_box",
+      "GeoFiles"
+    ]
+  },
+  "Fragment4RayItem": {
+    "Packets": "tlshello",
+    "Length": "50-100",
+    "Interval": "10-20"
+  },
+  "Inbound": [
+    {
+      "LocalPort": 10808,
+      "Protocol": "socks",
+      "UdpEnabled": true,
+      "SniffingEnabled": true,
+      "DestOverride": [
+        "http",
+        "tls"
+      ],
+      "RouteOnly": false,
+      "AllowLANConn": false,
+      "NewPort4LAN": false,
+      "User": null,
+      "Pass": null,
+      "SecondLocalPortEnabled": false
+    }
+  ],
+  "GlobalHotkeys": [],
+  "CoreTypeItem": [
+    {
+      "ConfigType": 1,
+      "CoreType": 2
+    },
+    {
+      "ConfigType": 2,
+      "CoreType": 2
+    },
+    {
+      "ConfigType": 3,
+      "CoreType": 2
+    },
+    {
+      "ConfigType": 4,
+      "CoreType": 2
+    },
+    {
+      "ConfigType": 5,
+      "CoreType": 2
+    },
+    {
+      "ConfigType": 6,
+      "CoreType": 2
+    },
+    {
+      "ConfigType": 7,
+      "CoreType": 2
+    },
+    {
+      "ConfigType": 8,
+      "CoreType": 2
+    },
+    {
+      "ConfigType": 9,
+      "CoreType": 2
+    },
+    {
+      "ConfigType": 10,
+      "CoreType": 2
+    },
+    {
+      "ConfigType": 11,
+      "CoreType": 2
+    },
+    {
+      "ConfigType": 12,
+      "CoreType": 2
+    },
+    {
+      "ConfigType": 101,
+      "CoreType": 2
+    },
+    {
+      "ConfigType": 102,
+      "CoreType": 2
+    }
+  ],
+  "SimpleDNSItem": {
+    "UseSystemHosts": false,
+    "AddCommonHosts": true,
+    "FakeIP": false,
+    "GlobalFakeIp": true,
+    "BlockBindingQuery": true,
+    "DirectDNS": "119.29.29.29",
+    "RemoteDNS": "https://cloudflare-dns.com/dns-query",
+    "BootstrapDNS": "119.29.29.29",
+    "Strategy4Freedom": null,
+    "Strategy4Proxy": null,
+    "ServeStale": false,
+    "ParallelQuery": false,
+    "Hosts": null,
+    "DirectExpectedIPs": null
+  }
+}

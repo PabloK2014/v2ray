@@ -1,0 +1,50 @@
+<Window
+    x:Class="v2rayN.Desktop.Views.UserSetupWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Настройка"
+    Width="340"
+    Height="220"
+    CanResize="False"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008">
+
+    <StackPanel Margin="30" Spacing="14" VerticalAlignment="Center">
+
+        <TextBlock
+            Text="Введите ваше имя пользователя"
+            FontSize="15"
+            FontWeight="SemiBold"
+            TextWrapping="Wrap"/>
+
+        <TextBox
+            x:Name="txtUsername"
+            Watermark="Имя пользователя"
+            FontSize="14"
+            Height="40"
+            VerticalContentAlignment="Center"/>
+
+        <TextBlock
+            x:Name="txtError"
+            Foreground="#FF3B30"
+            FontSize="12"
+            IsVisible="False"
+            TextWrapping="Wrap"/>
+
+        <Button
+            x:Name="btnConfirm"
+            Content="Войти"
+            FontSize="14"
+            FontWeight="Bold"
+            Height="42"
+            HorizontalAlignment="Stretch"
+            HorizontalContentAlignment="Center"
+            VerticalContentAlignment="Center"
+            CornerRadius="8"
+            Background="#007AFF"
+            Foreground="White"/>
+
+    </StackPanel>
+</Window>
